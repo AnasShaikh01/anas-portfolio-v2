@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 
 import ProjectCard from "@/components/featured-work/ProjectCards";
 import ProjectShowcase from "@/components/featured-work/ProjectShowcase";
+import { LINKS } from "@/components/constants/links";
 
 import {
 projects,
@@ -225,7 +226,7 @@ overflow-hidden
         "
       >
         <a
-          href="https://github.com/yourusername"
+          href={LINKS.github}
           target="_blank"
           rel="noopener noreferrer"
           className="
