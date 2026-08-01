@@ -13,7 +13,6 @@ export default function PrinciplesCard() {
   return (
     <SpotlightCard 
       className="flex h-full flex-col justify-start rounded-[32px] border border-white/[0.08] bg-white/[0.03] px-8 py-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-[2px] hover:border-[#C9A86A]/30 hover:bg-[#C9A86A]/[0.02] hover:shadow-[0_0_40px_rgba(201,168,106,0.06)]"
-      spotlightSize={450}
       spotlightColor="rgba(201,168,106,0.10)"
     >
       <p className="font-poppins text-[11px] font-medium uppercase tracking-[0.35em] text-[#C9A86A]">

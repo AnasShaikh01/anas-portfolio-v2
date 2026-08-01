@@ -65,7 +65,6 @@ export default function PhilosophyCard() {
     <div className="relative h-full w-full">
       <SpotlightCard 
         className="relative z-10 flex h-full flex-col justify-between rounded-[32px] border border-white/[0.08] bg-white/[0.03] p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-[2px] hover:border-[#C9A86A]/30 hover:bg-[#C9A86A]/[0.02] hover:shadow-[0_0_40px_rgba(201,168,106,0.06)] lg:p-12 overflow-hidden"
-        spotlightSize={450}
         spotlightColor="rgba(201,168,106,0.10)"
       >
         <div 
