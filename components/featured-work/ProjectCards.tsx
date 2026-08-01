@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "./projects";
+import ProjectVisual from "./ProjectVisual";
+import { ArrowUpRight } from "lucide-react";
 
 type ProjectCardProps = {
   project: Project;
@@ -10,80 +11,76 @@ type ProjectCardProps = {
   onClick: (project: Project) => void;
 };
 
-export default function ProjectCard({
-  project,
-  index,
-  onClick,
-}: ProjectCardProps) {
-  const visibleTech = project.technologies.slice(0, 3);
-  const remainingTech = project.technologies.length - 3;
+export default function ProjectCard({ project, index, onClick }: ProjectCardProps) {
+  const visibleTech = project.technologies.slice(0, 2);
+  const totalTech = project.technologies.length;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: index * 0.12 }}
-      onClick={() => onClick(project)}
-      className={`group relative flex min-h-[260px] cursor-pointer flex-col rounded-[32px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-all duration-500 hover:border-[#C9A86A]/30 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(0,0,0,0.35)] ${
-        index % 3 === 1 ? "lg:translate-y-8" : ""
-      }`}
+      transition={{ duration: 0.7, delay: index * 0.12 }}
+      className={`h-full w-full ${index % 3 === 1 ? "lg:translate-y-12" : ""}`}
     >
-      {/* Glow */}
-      <div className="absolute inset-0 rounded-[32px] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-        <div className="absolute inset-0 rounded-[32px] bg-gradient-to-br from-[#C9A86A]/5 via-transparent to-transparent" />
-        <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#C9A86A]/10 blur-3xl" />
-      </div>
-
-      <div className="relative z-10 flex h-full flex-col">
-        {/* Number Badge */}
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A86A]/20 text-xs font-medium text-[#C9A86A] transition-all duration-300 group-hover:bg-[#C9A86A]/10">
-          {project.number}
+      <div 
+        onClick={() => onClick(project)}
+        className="group relative flex h-[500px] cursor-pointer flex-col overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-white/[0.04] via-white/[0.02] to-transparent backdrop-blur-sm transition-all duration-500 hover:border-[#C9A86A]/30 hover:bg-white/[0.05]"
+      >
+        {/* Top 55%: Visual Hero Canvas */}
+        <div className="relative h-[55%] w-full shrink-0 border-b border-white/5 bg-[#050505] transition-all duration-500 group-hover:brightness-110">
+          <ProjectVisual project={project} />
         </div>
 
-        {/* Title */}
-        <h3 className="mt-5 font-syne text-2xl font-semibold leading-tight text-[#F8F8F8] transition-colors duration-300 group-hover:text-[#C9A86A]">
-          {project.title}
-        </h3>
-
-        {/* Description */}
-        <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#A1A1AA]">
-          {project.description}
-        </p>
-
-        {/* Technologies */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          {visibleTech.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-[#B8B8BD]"
+        {/* Bottom 45%: Strict Layout */}
+        <div className="flex flex-1 flex-col p-6 md:p-8">
+          
+          <div className="flex flex-col gap-2">
+            <h3 
+              className="font-syne text-2xl font-bold leading-tight tracking-[-0.02em] text-[#F8F8F8] transition-colors duration-300 line-clamp-1"
+              style={{ "--hover-accent": project.theme.accent } as React.CSSProperties}
             >
-              {tech}
-            </span>
-          ))}
+              {project.title}
+            </h3>
+            <p className="font-poppins text-[11px] uppercase tracking-[0.2em] text-white/40 line-clamp-1">
+              {project.subtitle}
+            </p>
+          </div>
 
-          {remainingTech > 0 && (
-            <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-[#777]">
-              +{remainingTech}
-            </span>
-          )}
+          <div className="mt-4">
+            <p className="font-poppins text-sm leading-relaxed text-[#A1A1AA] line-clamp-2">
+              {project.description}
+            </p>
+          </div>
+
+          {/* Tech Stack Wrapper + Silent Affordance */}
+          <div className="mt-auto flex items-center justify-between pt-4 overflow-hidden">
+            
+            <div className="flex flex-wrap items-center gap-1.5 overflow-hidden">
+              {visibleTech.map((tech) => (
+                <span key={tech} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-poppins text-[10px] text-[#D4D4D8] whitespace-nowrap">
+                  {tech}
+                </span>
+              ))}
+              {totalTech > 2 && (
+                <span className="ml-1 font-poppins text-[10px] font-medium tracking-wide text-[#C9A86A]/70 whitespace-nowrap">
+                  +{totalTech - 2} Tech
+                </span>
+              )}
+            </div>
+
+            {/* Premium, Static Affordance Icon */}
+            <div className="ml-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.03] text-white/30 shadow-sm backdrop-blur-md">
+              <ArrowUpRight size={14} strokeWidth={1.5} />
+            </div>
+
+          </div>
         </div>
-
-        {/* CTA */}
-        <div className="mt-auto flex items-center gap-2 pt-6 text-sm font-medium text-[#C9A86A] opacity-80 transition-opacity group-hover:opacity-100">
-          <span>View Project</span>
-
-          <ArrowUpRight
-            size={16}
-            className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-          />
-        </div>
+        
+        <style jsx>{`
+          .group:hover h3 { color: var(--hover-accent) !important; }
+        `}</style>
       </div>
-
-      {/* Bottom Accent */}
-      {/* 
-      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C9A86A] transition-all duration-500 group-hover:w-full" /> 
-      */}
     </motion.div>
   );
 }

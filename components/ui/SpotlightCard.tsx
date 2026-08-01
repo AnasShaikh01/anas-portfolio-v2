@@ -1,67 +1,93 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
-interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
+type SpotlightCardProps = {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
-  spotlightSize?: number;
-}
+  tilt?: boolean; // <-- This fixes the TypeScript error
+};
 
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(201, 168, 106, 0.10)", 
-  spotlightSize = 500, 
-  ...props 
+  spotlightColor = "rgba(201,168,106,0.15)", 
+  tilt = false,
 }: SpotlightCardProps) {
-  const divRef = useRef<HTMLDivElement>(null);
-  const [opacity, setOpacity] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current) return;
+  // Spotlight Physics
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
-    const rect = divRef.current.getBoundingClientRect();
+  // Strict Tilt Physics (Max 5 degrees)
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const springX = useSpring(tiltX, { stiffness: 150, damping: 20 });
+  const springY = useSpring(tiltY, { stiffness: 150, damping: 20 });
+
+  const rotateX = useMotionTemplate`${springX}deg`;
+  const rotateY = useMotionTemplate`${springY}deg`;
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    divRef.current.style.setProperty("--x", `${x}px`);
-    divRef.current.style.setProperty("--y", `${y}px`);
-  };
+    // Update Spotlight
+    mouseX.set(x);
+    mouseY.set(y);
 
-  const handleMouseEnter = () => setOpacity(1);
-  const handleMouseLeave = () => setOpacity(0);
+    // Update Tilt (Mapping mouse position to -5deg to 5deg)
+    if (tilt) {
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      tiltX.set(((y - centerY) / centerY) * -5); // Inverted for natural physics
+      tiltY.set(((x - centerX) / centerX) * 5);
+    }
+  }
+
+  function handleMouseLeave() {
+    setIsHovered(false);
+    if (tilt) {
+      tiltX.set(0);
+      tiltY.set(0);
+    }
+  }
 
   return (
-    <div
-      ref={divRef}
+    <motion.div
+      ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
+      onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0B] transition-all duration-300 hover:border-[#C9A86A]/30 ${className}`}
-      // 1. Initialized CSS variables to perfectly center the initial hidden glow
-      style={{
-        "--x": "50%",
-        "--y": "50%",
-      } as React.CSSProperties}
-      {...props}
+      style={
+        tilt
+          ? { rotateX, rotateY, perspective: 1000, transformStyle: "preserve-3d" }
+          : {}
+      }
+      className={`relative overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.02] backdrop-blur-md transition-colors duration-500 hover:border-white/20 ${className}`}
     >
-      {/* Dynamic Radial Gradient Overlay */}
-      <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-700"
+      {/* Dynamic Cursor Spotlight */}
+      <motion.div
+        className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-500 ease-out"
+        animate={{ opacity: isHovered ? 1 : 0 }}
         style={{
-          opacity,
-          background: `radial-gradient(${spotlightSize}px circle at var(--x) var(--y), ${spotlightColor}, transparent 70%)`,
-          // 2 & 3. Removed mix-blend-mode and corrected willChange
-          willChange: "opacity", 
+          background: useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 40%)`,
         }}
       />
-      
-      {/* Content wrapper */}
-      <div className="relative z-10 h-full w-full">
+
+      {/* Content Layer */}
+      <div
+        className="relative z-10 h-full w-full"
+        style={tilt ? { transform: "translateZ(20px)" } : {}}
+      >
         {children}
       </div>
-    </div>
+    </motion.div>
   );
 }
