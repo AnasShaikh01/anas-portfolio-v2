@@ -1,28 +1,47 @@
-import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import TechMarquee from "@/components/ui/TechMarquee"; 
 import AboutSection from "@/components/sections/About";
-import FeaturedWork from "@/components/sections/FeaturedWork";  
-import WhatIBuild from "@/components/sections/Build";
-import Contact from "@/components/sections/Contact";
+import FeaturedWork from "@/components/sections/FeaturedWork";
+import Skills from "@/components/sections/Skills";
 import Journey from "@/components/sections/Journey";
-import Footer from "@/components/layout/Footer";
+import Contact from "@/components/sections/Contact";
+import { SITE } from "@/components/constants/site";
+import { LINKS } from "@/components/constants/links";
 
 export default function Home() {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.name,
+    jobTitle: SITE.role,
+    description: SITE.description,
+    url: SITE.url.replace(/\/$/, ""),
+    sameAs: [LINKS.github, LINKS.linkedin],
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Multi-Agent Systems",
+      "Retrieval-Augmented Generation",
+      "Natural Language Processing",
+      "Full Stack Web Development",
+      "Python",
+      "Next.js",
+      "TypeScript",
+    ],
+  };
+
   return (
     <>
-      <Navbar />
-
-      <main>
-        <Hero />
-        <TechMarquee /> 
-        <AboutSection /> 
-        <FeaturedWork />
-        <WhatIBuild />
-        <Journey />
-        <Contact />
-      </main>
-      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Hero />
+      <AboutSection />
+      <FeaturedWork />
+      <Skills />
+      <Journey />
+      <Contact />
     </>
   );
 }

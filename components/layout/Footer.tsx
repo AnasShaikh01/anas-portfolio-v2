@@ -1,135 +1,37 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { LINKS } from "@/components/constants/links";
-
-const navigation = [
-  {
-    label: "Home",
-    href: "#hero",
-  },
-  {
-    label: "About",
-    href: "#about",
-  },
-  {
-    label: "Work",
-    href: "#work",
-  },
-  {
-    label: "Build",
-    href: "#build",
-  },
-  {
-    label: "Journey",
-    href: "#journey",
-  },
-  {
-    label: "Contact",
-    href: "#contact",
-  },
-];
-
-const socials = [
-  {
-    label: "GitHub",
-    href: LINKS.github,
-  },
-  {
-    label: "LinkedIn",
-    href: LINKS.linkedin,
-  },
-  {
-    label: "Resume",
-    href: LINKS.resume,
-  },
-  {
-    label: "Email",
-    href: LINKS.email,
-  },
-];
+import { SITE } from "@/components/constants/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        {/* Main Footer */}
-        <div className="grid gap-12 border-t border-white/10 py-14 md:grid-cols-3">
-          {/* Info */}
-          <div>
-            <h3 className="font-syne text-xl text-[#F8F8F8]">
-              Anas Shaikh
-            </h3>
-
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#A1A1AA]">
-              Computer Science graduate specializing in AI & Machine Learning, building intelligent systems, AI-powered applications, and scalable digital products.
-            </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h4 className="text-sm font-medium uppercase tracking-[0.25em] text-[#C9A86A]">
-              Navigation
-            </h4>
-
-            <div className="mt-5 flex flex-col gap-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm text-[#A1A1AA] transition-colors duration-300 hover:text-[#F8F8F8]"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h4 className="text-sm font-medium uppercase tracking-[0.25em] text-[#C9A86A]">
-              Connect
-            </h4>
-
-            <div className="mt-5 flex flex-col gap-4">
-              {socials.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition-all duration-300 hover:text-[#F8F8F8]"
-                >
-                  {item.label}
-
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                  />
-                </a>
-              ))}
-            </div>
-          </div>
+    <footer className="border-t border-line bg-bg">
+      {/* Oversized Outlined Editorial Name (~2/3 cropped height) */}
+      <div
+        aria-hidden="true"
+        className="site-container pt-10 sm:pt-14"
+      >
+        <div className="flex h-[clamp(2.5rem,11vw,9.75rem)] items-start justify-center overflow-hidden">
+          <p className="select-none whitespace-nowrap text-center font-serif text-[clamp(3.75rem,16.5vw,14.375rem)] leading-[0.88] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_var(--mut)]">
+            {SITE.name}
+          </p>
         </div>
+      </div>
 
-        {/* Bottom */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-sm text-[#6F6F76] md:flex-row">
+      {/* Bottom Information Row */}
+      <div className="border-t border-line">
+        <div className="site-container flex flex-col items-start justify-between gap-3 py-6 font-mono text-[12px] tracking-[0.04em] text-mut sm:flex-row sm:items-center">
           <div>
-            © {year} Anas Shaikh. All rights reserved.
+            © {year} {SITE.name}
           </div>
 
-          <div className="text-center">
-            Built with Next.js • TypeScript • Tailwind CSS • Framer Motion
-          </div>
+          <div>Next.js · TypeScript · Tailwind CSS</div>
 
           <Link
-            href="#home"
-            className="transition-colors duration-300 hover:text-[#C9A86A]"
+            href="/#hero"
+            className="text-ink transition-colors duration-200 hover:text-acc"
           >
-            Back To Top ↑
+            Back to top ↑
           </Link>
         </div>
       </div>

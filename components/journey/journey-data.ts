@@ -1,105 +1,61 @@
 export interface JourneyItem {
-  chapter: string;
+  id: string;
   year: string;
-  company: string;
+  range: string;
   role: string;
-  duration: string;
+  company: string;
   summary: string;
-  accent: string;
-  achievements: string[];
-  stack: string[];
+  highlights: readonly string[];
+  tools: readonly string[];
 }
 
-export const journeyData: JourneyItem[] = [
+export const JOURNEY_ITEMS: readonly JourneyItem[] = [
   {
-    chapter: "01",
-
+    id: "freelance-developer",
     year: "2026",
-
-    company: "Freelance Developer",
-
+    range: "Jan 2026 — Present",
     role: "Full Stack Developer",
-
-    duration: "Jan 2026 — Present",
-
+    company: "Freelance Developer",
     summary:
-        "Building modern web products and AI powered experiences.",
-
-    accent: "#C9A86A",
-
-    achievements: [
-      "Delivered client projects end to end",
-      "Built AI powered web applications",
-      "Led architecture & deployment",
-      "Created scalable full stack solutions",
+      "Designing and delivering end-to-end web products and client platforms from initial architecture through production deployment. Focused on clean frontend interfaces, relational data modeling, and reliable backend integrations.",
+    highlights: [
+      "Architected and shipped full-stack web applications for clients",
+      "Designed normalized relational database schemas and authentication flows",
+      "Built responsive, accessible frontend interfaces in Next.js and TypeScript",
+      "Managed production deployment, performance optimization, and iteration",
     ],
-
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "Framer Motion",
-    ],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
   },
-
   {
-    chapter: "02",
-
+    id: "futurenixmedia",
     year: "2024",
-
-    company: "FutureNixMedia",
-
+    range: "Dec 2024 — Feb 2025",
     role: "Web Developer Intern",
-
-    duration: "Dec 2024 — Feb 2025",
-
+    company: "FutureNixMedia",
     summary:
-         "Developed responsive interfaces for client projects.",
-
-    accent: "#8B5CF6",
-
-    achievements: [
-      "Built responsive interfaces",
-      "Created reusable components",
-      "Worked on client projects",
-      "Improved frontend workflows",
+      "Developed and maintained responsive client websites and reusable UI components across active agency projects. Collaborated with design and delivery teams to translate layouts into production ready web pages.",
+    highlights: [
+      "Built responsive layouts across desktop, tablet, and mobile viewports",
+      "Created reusable frontend components to streamline client delivery",
+      "Integrated custom styling, forms, and third-party site workflows",
+      "Maintained and updated existing client web properties",
     ],
-
-    stack: [
-      "React",
-      "Next.js",
-      "JavaScript",
-      "WordPress",
-    ],
+    tools: ["React", "Next.js", "JavaScript", "WordPress", "CSS"],
   },
-
   {
-    chapter: "03",
-
+    id: "a-z-it-solutions",
     year: "2022",
-
-    company: "A-Z IT Solutions",
-
+    range: "Jul 2022 — Sep 2022",
     role: "Hardware Technician Intern",
-
-    duration: "Jul 2022 — Sep 2022",
-
+    company: "A-Z IT Solutions",
     summary:
-  "Started with hardware systems and technical troubleshooting.",
-    accent: "#3B82F6",
-
-    achievements: [
-      "Diagnosed hardware issues",
-      "Performed system maintenance",
-      "Built troubleshooting skills",
-      "Learned computer fundamentals",
+      "Diagnosed and resolved desktop hardware, operating system, and local networking issues across client workstations. Built practical foundations in system assembly, fault isolation, and technical troubleshooting.",
+    highlights: [
+      "Diagnosed hardware component failures and performed system repairs",
+      "Assembled, configured, and tested workstation builds",
+      "Resolved operating system, driver, and local network connectivity issues",
+      "Provided hands-on technical support and preventive maintenance",
     ],
-
-    stack: [
-      "Diagnostics",
-      "Networking",
-      "Technical Support",
-      "System Assembly",
-    ],
+    tools: ["System Assembly", "Diagnostics", "Networking", "OS Troubleshooting"],
   },
-];
+] as const;

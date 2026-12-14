@@ -1,153 +1,76 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import AgentLog from "@/components/hero/AgentLog";
+import ArrowLink from "@/components/ui/ArrowLink";
+import Reveal from "@/components/ui/Reveal";
 import { LINKS } from "@/components/constants/links";
-
-const stats = [
-  {
-    value: "10+",
-    label: "Projects Built",
-  },
-  {
-    value: "2+",
-    label: "Years Learning & Building",
-  },
-  {
-    value: "AI +",
-    label: "Full Stack Development",
-  },
-];
+import { SITE } from "@/components/constants/site";
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-
-  const scrollOpacity = useTransform(scrollY, [0, 180], [1, 0]);
-  const scrollTranslateY = useTransform(scrollY, [0, 180], [0, 20]);
-
   return (
-    <section id="hero" className="relative min-h-screen overflow-hidden">
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C9A86A]/9 blur-[220px]" />
-        <div className="absolute left-[20%] top-[15%] h-[350px] w-[350px] rounded-full bg-[#C9A86A]/5 blur-[180px]" />
-        <div className="absolute bottom-[10%] right-[20%] h-[350px] w-[350px] rounded-full bg-[#C9A86A]/5 blur-[180px]" />
-      </div>
+    <section
+      id="hero"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between border-b border-line"
+    >
+      {/* Decorative 96px Grid Background Layer */}
+      <div
+        aria-hidden="true"
+        className="hero-grid pointer-events-none absolute inset-0 -z-10"
+      />
 
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="flex min-h-screen items-center justify-center pb-8 pt-25">
-          <div className="mx-auto max-w-[1200px] text-center">
-            
-            {/* Eyebrow */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="mb-8 text-[11px] uppercase tracking-[0.35em] text-[#C9A86A] opacity-80"
-            >
-              AI Engineer • Full Stack Developer
-            </motion.p>
+      {/* Main Two-Column Content */}
+      <div className="site-container my-auto py-14 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-8 lg:gap-10">
+          {/* Left Column: Headline, Description, Editorial Links */}
+          <div className="md:col-span-7">
+            <Reveal variant="mask" trigger="ready" delay={0.1}>
+              <h1 className="heading-hero !leading-[0.95] !tracking-[-0.02em] text-ink">
+                Building software.
+                <br />
+                Engineering <span className="italic">intelligence.</span>
+              </h1>
+            </Reveal>
 
-            {/* Badge */}
-            {/* 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-6 inline-flex items-center rounded-full border border-[#C9A86A]/25 bg-[#C9A86A]/5 px-5 py-2.5 text-sm font-medium text-[#C9A86A]"
-            >
-              <div className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]" />
-                Available for Opportunities
+            <Reveal variant="fade" trigger="ready" delay={0.2}>
+              <p className="mt-6 max-w-[34rem] text-[17px] leading-[1.65] text-mut sm:mt-8">
+                I build AI systems, agentic workflows, and full-stack
+                applications, with a focus on how they work beyond the
+                interface.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fade" trigger="ready" delay={0.3}>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-10">
+                <ArrowLink href="/#work">View selected work</ArrowLink>
+                <ArrowLink href={LINKS.resume} external>
+                  Resume
+                </ArrowLink>
               </div>
-            </motion.div> 
-            */}
+            </Reveal>
+          </div>
 
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="bg-gradient-to-b from-white via-white to-white/70 bg-clip-text font-syne text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-transparent md:text-4xl xl:text-[3.50rem]"
-            >
-              Building intelligent products
-              <br />
-              for real world impact.
-            </motion.h1>
-
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="mx-auto mt-6 max-w-xl text-base leading-7 text-[#A1A1AA]"
-            >
-              I design and develop AI powered systems, full stack applications,
-              and digital products focused on solving meaningful real world
-              problems.
-            </motion.p>
-
-            {/* CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45 }}
-              className="mt-8 flex flex-wrap justify-center gap-4"
-            >
-              <Link
-                href="#work"
-                className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-to-b from-[#D6B47A] to-[#C9A86A] px-8 font-medium text-[#0A0A0B] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(201,168,106,0.25)]"
-              >
-                View Work
-              </Link>
-
-              <Link
-                href={LINKS.resume}
-                target="_blank"
-                className="inline-flex h-14 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] px-8 text-[#F8F8F8] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A86A]/25 hover:bg-white/[0.04]"
-              >
-                Resume
-              </Link>
-            </motion.div>
-
-            {/* Divider */}
-            <div className="mx-auto mt-7 h-px w-full max-w-4xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.85 }}
-              className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3"
-            >
-              {stats.map((item) => (
-                <div
-                  key={item.label}
-                  className="h-full items-stretch rounded-2xl border border-white/8 bg-white/[0.02] px-6 py-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A86A]/25 hover:bg-[#C9A86A]/[0.03] hover:shadow-[0_0_30px_rgba(201,168,106,0.08)] transform-gpu"
-                >
-                  <div className="bg-gradient-to-b from-white to-[#C9A86A] bg-clip-text font-syne text-3xl text-transparent">
-                    {item.value}
-                  </div>
-                  <p className="mt-1.5 text-sm text-[#A1A1AA]">{item.label}</p>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Scroll Indicator */}
-            <motion.div
-              style={{ opacity: scrollOpacity, y: scrollTranslateY }}
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
-            >
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA]">
-                Scroll
-              </span>
-              <div className="h-6 w-px bg-[#C9A86A]/50" />
-            </motion.div>
-            
+          {/* Right Column: Agent Execution Trace */}
+          <div className="md:col-span-5">
+            <Reveal variant="fade" trigger="ready" delay={0.25}>
+              <AgentLog />
+            </Reveal>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Information Strip */}
+      <div className="border-t border-line">
+        <Reveal variant="fade" trigger="ready" delay={0.35} offsetY={6}>
+          <div className="site-container flex items-center justify-between gap-4 py-4 font-mono text-[13px] tracking-[0.02em] text-mut">
+            <Link
+              href="/#about"
+              className="transition-colors duration-200 hover:text-ink"
+            >
+              Scroll ↓
+            </Link>
+
+            <span className="text-right">{SITE.role}</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
